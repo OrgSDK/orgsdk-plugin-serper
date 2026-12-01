@@ -43,25 +43,19 @@ must be connected before any function is callable.
 |---|---|---|
 | `serper` | token | Create a key at `serper.dev` (free tier available). |
 
-Connect the token inline from the plugin row, or via the CLI:
-
-```bash
-orgsdk credential set serper default your_serper_key
-```
+In Studio, attach the provider token to the project where you will run the example.
 
 ## Using it in a workflow
 
 ```typescript
-// Fresh competitive research, then summarise
-const results = await search({
-  q: "AI agent orchestration platform",
-  num: 10,
-  gl: "us",
+// Find five pages about planting a kitchen garden.
+const search = await serper.search({
+  q: "kitchen garden planting guide",
+  num: 5,
 });
-// const summary = await synthesizeAnswer(results.organic.map(r => r.snippet)); // llm plugin
 
-// Scrape a specific page for deeper content
-const page = await scrapeUrl({ url: "https://acme.com/about" });
+// Show the matching pages with their titles and links.
+return search.organic;
 ```
 
 ## Notes

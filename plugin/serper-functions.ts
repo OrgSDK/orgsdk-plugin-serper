@@ -380,15 +380,30 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Basic search",
-					code: 'const results = await serper.search({ q: "climate change impact" });\nfor (const r of results.organic) {\n  console.log(`${r.position}. ${r.title}\\n   ${r.link}`);\n}',
+					code: `// Look for guides to planting a kitchen garden.
+const results = await serper.search({ q: "planting a kitchen garden" });
+
+// Each matching page includes its title and link.
+return results.organic;`,
 				},
 				{
 					title: "Search with time range and country",
-					code: 'const recent = await serper.search({\n  q: "AI news",\n  gl: "au",\n  timeRange: "past_24h",\n  num: 5,\n});',
+					code: `// Limit the search to Australian results from the last day.
+return await serper.search({
+  q: "AI news",
+  gl: "au",
+  timeRange: "past_24h",
+  num: 5,
+});`,
 				},
 				{
 					title: "Paginated search",
-					code: 'const page2 = await serper.search({\n  q: "typescript best practices",\n  page: 2,\n  num: 20,\n});',
+					code: `// Request the second page of results for this search.
+return await serper.search({
+  q: "typescript best practices",
+  page: 2,
+  num: 20,
+});`,
 				},
 			],
 		},
@@ -486,7 +501,15 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Search for recent news",
-					code: 'const news = await serper.newsSearch({\n  q: "artificial intelligence",\n  gl: "au",\n});\nfor (const article of news.organic) {\n  console.log(`${article.date} - ${article.title}`);\n}',
+					code: `// Find Australian news articles and show their publication dates.
+const news = await serper.newsSearch({
+  q: "artificial intelligence",
+  gl: "au",
+});
+
+for (const article of news.organic) {
+  console.log(\`\${article.date} - \${article.title}\`);
+}`,
 				},
 			],
 		},
@@ -598,7 +621,12 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Search for images",
-					code: 'const results = await serper.imageSearch({ q: "solar panels installation" });\nfor (const img of results.images.slice(0, 5)) {\n  console.log(`${img.title} → ${img.imageUrl}`);\n}',
+					code: `// Find images of solar panels and show the first five links.
+const results = await serper.imageSearch({ q: "solar panels installation" });
+
+for (const image of results.images.slice(0, 5)) {
+  console.log(\`\${image.title} → \${image.imageUrl}\`);
+}`,
 				},
 			],
 		},
@@ -677,7 +705,11 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Scrape a landing page",
-					code: 'const page = await serper.scrapeUrl({ url: "https://orgsdk.ai/" });\nconsole.log(page.metadata.title);\nconsole.log(page.text.slice(0, 500));',
+					code: `// Read the OrgSDK homepage title and a short sample of its text.
+const page = await serper.scrapeUrl({ url: "https://orgsdk.ai/" });
+
+console.log(page.metadata.title);
+console.log(page.text.slice(0, 500));`,
 				},
 			],
 		},
