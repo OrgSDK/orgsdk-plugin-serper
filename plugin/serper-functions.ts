@@ -545,10 +545,10 @@ for (const article of news.organic) {
 				(data.images ?? []) as Array<Record<string, unknown>>
 			).map((img, i) => ({
 				position: (img.position as number) ?? i + 1,
-				title: (image.title as string) ?? "",
+				title: (img.title as string) ?? "",
 				link: (img.link as string) ?? "",
 				snippet: (img.snippet as string) ?? "",
-				imageUrl: (image.imageUrl as string) ?? "",
+				imageUrl: (img.imageUrl as string) ?? "",
 				imageWidth: img.imageWidth as number | undefined,
 				imageHeight: img.imageHeight as number | undefined,
 				source: img.source as string | undefined,
